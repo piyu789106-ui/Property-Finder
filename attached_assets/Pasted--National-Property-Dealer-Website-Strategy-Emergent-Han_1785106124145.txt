@@ -1,0 +1,348 @@
+# National Property Dealer — Website Strategy & Emergent Handoff Prompt (v2)
+
+**Status:** GBP accessed successfully via listing snippet provided by client. This is a **fresh alternative concept**, built independently from the client's existing generic site, for side-by-side comparison — now upgraded to an Awwwards-level design engineering brief per client-supplied sitemap and design system.
+
+---
+
+## 0. RESEARCH FEASIBILITY CHECK
+**"GBP accessed successfully"** — proceeding with Section 1.
+
+---
+
+## 1. BUSINESS ANALYSIS
+
+- **Name:** National Property Dealer `[Source: GBP listing]`
+- **Category:** Real estate consultant `[Source: GBP listing]`
+- **Location:** 308, Vijay Path, Gurunanakpura, Tilak Nagar, Jaipur, Rajasthan 302004 `[Source: GBP listing]`
+- **Hours:** Open 24 hours `[Source: GBP listing]`
+- **Contact:** 092511 74774, WhatsApp (wa.me/919251174774, listed as "Appointments") `[Source: GBP listing]`
+- **Rating:** 5.0 stars, 156 reviews `[Source: GBP listing]`
+- **Services:** Appraisals, Buying, Buying agent services, Commercial property buying and sales, Commercial property consulting, Comparative property market analysis, Condo buying and sales assistance `[Source: GBP listing]`
+- **Existing web presence:** nationalpropertydealer.com — generic templated site `[Source: web search]`
+
+> **Important data-integrity note:** the client-supplied sitemap uses illustrative example copy — "RERA Registration Number," "4.9★ (200+ Reviews)," "NAR-India" badges, named Core Team members. None of that is confirmed for this business. This brief uses the **real** GBP figures (5.0★ / 156 reviews) everywhere, and marks RERA number, founder/team names+photos, association logos, and awards as `[PLACEHOLDER — client to supply/confirm]`. Never fabricate a RERA number or credentials — displaying an invented registration number is a legal/compliance risk, not just a content gap.
+
+**Primary conversion goal:** WhatsApp Enquiry (primary) + Call Now (secondary), reflecting the business's actual GBP appointment channel. **Tier A** (lead-capture) — "Enquire — we'll confirm by phone/WhatsApp," never "Instant booking."
+
+**Category placement:** Real estate consultant → **OTHER** (closest analog; no fixed category fits). Must-collect fields: property type (Plot/Flat/Villa/Commercial), action (Buy/Sell/Rent), budget range, preferred locality, timeline.
+
+**Competitive landscape** (generic positioning, not named): an established neighboring-locality agency leaning on decades of hands-on experience; a citywide listings-aggregator-style competitor with broad but impersonal coverage; several hyperlocal independents. Differentiation: lead with the verified 5.0/156 trust signal and 24-hour WhatsApp responsiveness — neither competitor type visibly leads with either, and this build's design quality itself is a differentiator against the templated incumbent site.
+
+---
+
+## SCOPE DECLARATION
+**Tier A — Lead-capture.** No scheduling backend; enquiries route to WhatsApp/email via serverless relay. **Admin/Auth: none.** **AI integration: deferred** (paid add-on, per client direction).
+
+---
+
+## 2. WEBSITE CONCEPT & DESIGN SYSTEM (Awwwards-tier)
+
+This build follows a strict award-level design engineering standard — not a template. Rather than a static brochure, the site is built as a cinematic, motion-rich experience structured around AIDA (Attention → Interest → Desire → Action), with mathematically precise grids and real GSAP-driven motion, differentiated hard from the incumbent site's generic feel.
+
+**Deterministic design selection (simulated, applied consistently across this brief):**
+```
+>>> hero_architecture = "Cinematic Center"
+>>> typography_stack  = ("Cabinet Grotesk", "Satoshi")   # heading, body — Inter banned
+>>> component_arsenal = ["Infinite Marquee (localities served)",
+                          "Testimonial Carousel (Google reviews)",
+                          "Horizontal Accordion (services)"]
+>>> gsap_paradigms    = ["Scroll Pinning Split (locality rail)",
+                          "Image Scale & Fade Scroll (listing cards)"]
+```
+
+**Direction:** Warm sandstone/olive palette (unchanged from v1 — still fits an Awwwards-tier treatment), photography-forward with real Jaipur streetscapes over generic stock, grainy mesh-gradient ambient backgrounds instead of flat color blocks. Light mode only.
+
+**Hero rule (mandatory):** H1 max 2–3 lines, `max-w-5xl`/`max-w-6xl` container, `clamp(3rem, 5vw, 5.5rem)` sizing. No floating stamp/badge icons on hero text, no pill-tags under the hero, no raw stats crammed into the hero — the RERA/rating trust signals live in the dedicated Trust Banner section immediately below, not jammed into the hero itself.
+
+**Meta-label ban:** no "SECTION 01," "ABOUT US" as a literal on-page label, no "QUESTION 05" — section content must read as continuous editorial copy, not numbered slide decks.
+
+---
+
+## 3. COLOR PALETTE (light mode)
+
+| Role | Hex | Notes |
+|---|---|---|
+| Primary | #8B4A2B | Terracotta/sandstone |
+| Secondary | #2E4034 | Deep olive-green |
+| Accent | #D9A441 | Muted gold, CTA highlight |
+| Background | #FBF7F2 | Warm off-white |
+| Surface | #FFFFFF | Cards/panels |
+| Text | #1F1A17 | Near-black warm |
+| Muted text | #6B5F58 | Secondary copy |
+| Button default | #8B4A2B | white text — 5.4:1 |
+| Button hover | #6E3B22 | darker terracotta |
+
+**WCAG AA:** Text/Background 15.1:1 · Muted text/Background 5.3:1 · Primary button + white text 5.4:1. All pass 4.5:1 body / 3:1 large.
+
+---
+
+## 4. TYPOGRAPHY
+- **Heading:** Cabinet Grotesk — 600/700, wide editorial tracking, never wraps past 2–3 lines in any hero/H1 context.
+- **Body:** Satoshi — 400/500 (Inter is explicitly excluded per design system).
+- **Scale:** H1 `clamp(3rem, 5vw, 5.5rem)`; H2 30–36px; H3 22–26px; body 16px/1.6; button 16px/600.
+
+---
+
+## 5. LOGO DIRECTION
+Wordmark: "National" in Cabinet Grotesk medium, "Property Dealer" in Satoshi beneath as tagline lockup. Icon: simplified sandstone-arch motif referencing Jaipur architecture, terracotta on cream, doubling as favicon at 32px.
+
+---
+
+## 6. WEBSITE STRUCTURE (full sitemap — client-specified, adapted to real data)
+
+### 6.1 Homepage
+- **Hero (Cinematic Center):** Full-bleed premium property photo, dark radial wash, H1 within `max-w-6xl` — "Find Your Next Property in Jaipur — Trusted by 150+ Local Families." Exactly two CTAs beneath: WhatsApp Enquiry (primary) / Call Now (secondary). No stamp icons, no pill tags, no stats in this section.
+- **Quick Search / Inquiry Bar:** Dropdown filters — Property Type (Plot, Flat, Villa, Commercial) × Action (Buy, Sell, Rent) — sits directly beneath hero as its own distinct band, not layered onto the hero text.
+- **Trust Banner:** 5.0★ (156 reviews) badge `[Source: GBP listing]` + RERA registration number `[PLACEHOLDER — client to supply; do not publish without confirmation]`.
+- **About the Founder:** Photo + brief message + years of local-market experience `[PLACEHOLDER — name, photo, years, confirm with client]`.
+- **Featured Listings:** 4–6 property cards (photo, price, location, "View Details"). Bento-style grid, `grid-flow-dense`, zero empty cells — if the client has fewer than 6 real listings at launch, the grid must be sized to the real count (e.g., a clean 4-card 2×2) rather than left with dead cells.
+- **Live Google Reviews Widget:** Testimonial Carousel component, embedded/scrollable, pulling only real Google review content — never fabricated quotes.
+- **Footer:** Quick links, office address, hours, contact details.
+
+### 6.2 About Us
+- **Our Journey:** Local-roots narrative `[PLACEHOLDER — specifics to confirm with client]`.
+- **Why Choose Us:** 3–4 bullets — local market expertise, transparent dealings, legal verification support, no hidden charges (framed as service commitments, not unverifiable claims).
+- **Core Team:** Names/designations/photos `[PLACEHOLDER — client to supply]`.
+- **Certifications:** RERA + broker-association logos + awards `[PLACEHOLDER — client to supply; never invent a registration number or award]`.
+
+### 6.3 Properties / Listings
+- **Advanced Filter Sidebar:** Price range, BHK size, furnishing status, locality.
+- **Property Grid/List:** Cards with photos/video, tags ("RERA Approved," "JDA Approved," "Ready to Move" — only where individually true per listing, not blanket-applied), price, location, per-card **WhatsApp Enquiry** + **Call Now** buttons.
+
+### 6.4 Services
+Horizontal Accordion component, four panels: Buying & Investment Consulting · Property Selling & Resale · Leasing & Rental Management · Legal & Documentation Support (registration, title checks, stamp duty, home-loan process guidance — informational only, not legal advice).
+
+### 6.5 Contact Us
+Contact form (Name, Phone, Email, Message) + large click-to-call and WhatsApp buttons + embedded Google Map to the exact Tilak Nagar office + full address/timing.
+
+### 6.6 Sticky Floating Elements (mobile, always visible)
+Sticky header: logo + "Call Agent" button, persists on scroll. Bottom floating split bar: `[ Call Now | Chat on WhatsApp ]`, full-width, always on top of content.
+
+### 6A. RESPONSIVE BREAKPOINTS
+```
+mobile:  320px – 639px   (base, no prefix)
+sm:      640px – 767px
+md:      768px – 1023px  (tablet)
+lg:      1024px – 1279px (small desktop)
+xl:      1280px+         (desktop)
+```
+Sticky header + bottom floating bar are `mobile`–`sm` only; `lg`+ replaces the bottom bar with a persistent header CTA pair.
+
+### 6B. BACKEND SPEC
+**Tier A — no backend data layer beyond the contact-form relay.** Featured/full listings are static, editable JSON/config data (not a live MLS integration) unless the client later requests Tier B.
+
+### 6C. ADMIN/AUTH DECLARATION
+**"No login/admin area."**
+
+---
+
+## 7. HOMEPAGE STRUCTURE — MOTION & LAYOUT DETAIL
+
+| Section | AIDA stage | GSAP treatment | Layout (mobile → lg) |
+|---|---|---|---|
+| Nav | — | Floating glass-pill nav, persists | stacked hamburger → full pill nav |
+| Hero | Attention | Subtle parallax on bg image, staggered text fade-in | full-bleed stacked → centered `max-w-6xl` |
+| Quick Search | Attention→Interest | Reveal-on-scroll | stacked dropdowns → inline row |
+| Trust Banner | Interest | Animated count-up (156 reviews) | horizontal-scroll stat cards → 3-up static |
+| Featured Listings | Interest/Desire | **Image Scale & Fade Scroll** — cards start `scale:0.8`, grow to `1.0` in view, fade to `opacity:0.2` leaving view | 1-col stacked → gapless bento grid, `grid-flow-dense` |
+| Locality rail | Desire | **Scroll Pinning Split** — locality name pinned left, locality cards scroll right | swipeable cards → pinned split |
+| Reviews carousel | Desire | Marquee/carousel with hover-pause | full-width scroll → arrow-controlled carousel |
+| Final CTA | Action | High-contrast massive CTA band | full-width stacked buttons → centered pair |
+| Footer | Action | static | 1-col → multi-col |
+
+`py-32 md:py-48` vertical rhythm between every major section — no cramped transitions. All motion respects `prefers-reduced-motion`.
+
+### 7B. UI STATE COVERAGE
+Empty (no listings match filter), loading, success, error, branded 404, offline fallback (Service Worker `fetch`-failure → static banner) — all mandatory.
+
+---
+
+## 8. WEBSITE COPY
+
+**Hero heading (≤3 lines, `max-w-6xl`):** "Find Your Next Property in Jaipur — Trusted by 150+ Local Families"
+**Primary CTA:** "Enquire on WhatsApp" · **Secondary CTA:** "Call Now"
+**About excerpt:** "National Property Dealer works with buyers, sellers, and investors across Tilak Nagar and the wider Jaipur market — residential, rental, and commercial property, backed by appraisals and comparative market analysis." `[grounded in Source: GBP listing]`
+**Why-choose-us:** 24-hour availability `[Source: GBP listing]`; WhatsApp-first responsiveness `[Source: GBP listing]`; local market expertise, transparent dealings, legal-verification support, no hidden charges (service commitments — not paired with unverifiable superlatives).
+**Reviews:** real Google review text only, pulled live — `[PLACEHOLDER content until client grants access to actual review feed]`.
+**RERA/certifications copy:** left as explicit placeholder blocks; never populate with an invented number.
+
+---
+
+## 9. IMAGE DIRECTION
+Real Jaipur streetscapes, sandstone architecture detail, actual property/office photos where supplied. Where placeholders are needed pre-launch, use `https://picsum.photos/seed/{keyword}/1920/1080` with keywords like `jaipur-residential-street`, `sandstone-architecture`, `modern-apartment-interior`, `real-estate-meeting` — apply `grayscale`/`mix-blend-luminosity`/`contrast-125` treatment so placeholders don't read as generic stock. Never use GBP photos without confirmed permission.
+
+---
+
+## 10. ANIMATIONS & INTERACTIONS (GSAP)
+Real `gsap` + `@gsap/react` + `ScrollTrigger`, not CSS-only fakes:
+- Hover physics on every card: `group-hover:scale-105 transition-transform duration-700 ease-out` inside `overflow-hidden`.
+- Featured Listings: Image Scale & Fade Scroll (scale 0.8→1.0 entering, fade to 0.2 leaving).
+- Locality rail: Scroll Pinning Split (pinned title, scrolling gallery).
+- Sticky glass-pill nav, mobile hamburger, soft page transitions.
+- All motion gated behind `prefers-reduced-motion`; stays within the Section 11B performance budget.
+- Entire page wrapped in `overflow-x-hidden w-full max-w-full` to prevent horizontal-scroll bugs from off-screen animation states.
+
+---
+
+## 11. MOBILE EXPERIENCE
+Sticky header (logo + Call Agent) + bottom floating split bar (`Call Now` | `Chat on WhatsApp`), touch targets ≥44px, single-column bento fallback below `md`, swipeable locality/testimonial cards.
+
+### 11B. PERFORMANCE BUDGET
+Lighthouse ≥90 mobile / ≥95 desktop · initial route JS ≤200KB gzipped · WebP/AVIF + responsive `srcset`, lazy below-fold · LCP ≤2.5s (4G) · CLS ≤0.1 · static assets `Cache-Control: public, max-age=31536000, immutable`; HTML `no-cache`; CDN-fronted.
+
+---
+
+## 12. LOCAL SEO STRATEGY
+Keywords: "property dealer Tilak Nagar Jaipur," "real estate consultant Jaipur," "buy/sell/rent property Jaipur." Title: "National Property Dealer | Real Estate Consultant, Tilak Nagar, Jaipur." Schema: `RealEstateAgent`/`LocalBusiness`. NAP consistency with GBP exactly. Maps embed on Contact. No guaranteed-ranking claims, no invented RERA number in schema markup.
+
+### 12B. SEO COMPLETENESS
+`robots.txt`, `sitemap.xml`, OG/Twitter Card tags from `site.ts`, canonical URL on every page (query-param-proof).
+
+---
+
+## 13. ACCESSIBILITY & COMPLIANCE
+WCAG 2.2 AA throughout — including inside GSAP-animated sections (motion must not strand focus or hide content from screen readers). `aria-live="polite"` for form feedback. `@axe-core/playwright` in CI, fail on critical/serious. Cookie/privacy notice placeholder. Editable Privacy Policy/Terms — flagged for client legal review.
+
+## 13B. SECURITY & PLATFORM SAFETY
+HTTPS enforced, full header set (CSP, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, HSTS). CORS on the enquiry-form relay allow-lists production domain only. SSRF N/A (no server-side user-controlled fetches). CSRF N/A (no admin area). No inline secrets. Server-side validation/sanitization + output encoding. Redis-backed rate limiting (5 req/min/IP) — no in-memory counters. Honeypot on the enquiry form. `npm audit` blocking in CI. No directory listing/exposed config routes. No "100% unhackable" / "guaranteed no penalties" language — frame as "security best practices implemented."
+
+## 13C. LOGGING & MONITORING
+Sentry (frontend error boundary + serverless function). UptimeRobot on the homepage. Every enquiry logged to a fallback store (Sheet webhook) so no lead is lost if WhatsApp/email relay fails. Wired up before handoff.
+
+---
+
+## 14. CONVERSION FEATURES
+WhatsApp Enquiry (primary, site-wide + per-listing), Call Now (secondary, sticky), enquiry form (property type, action, budget, locality, timeline), Maps directions, real Google reviews carousel. No live booking/scheduling — Tier A.
+
+---
+
+## 15. AI INTEGRATION
+**Deferred as a paid add-on.** Not built in this pass; leave a commented placeholder only.
+
+---
+
+## 16. FINAL EMERGENT PROMPT
+
+Build an Awwwards-level, motion-rich real-estate consultancy website for **National Property Dealer**, a Jaipur-based property consultant in Tilak Nagar, genuinely rated 5.0★ with 156 Google reviews, open 24 hours, with WhatsApp as its primary booking channel. This is a standalone comparison concept against the client's existing generic site — the design bar here is materially higher: cinematic structure, real GSAP motion, mathematically gapless grids, editorial-wide typography. Do not default to a generic six-line-wrapped hero, a boring flat-color layout, or cheap numbered section labels — those are explicit failure states for this build.
+
+**Scope: Tier A (lead-capture only).** No scheduling backend, no persisted booking state. Every conversion action reads "Enquire — we'll confirm by phone/WhatsApp," never "Instant booking." **Admin/Auth: none.** **AI integration: deferred** — leave a commented placeholder only, ship nothing AI-facing live. Treat the business as category **OTHER** (real estate isn't a fixed category): enquiry fields are property type (Plot/Flat/Villa/Commercial), action (Buy/Sell/Rent), budget range, locality, and timeline. **WhatsApp Enquiry is the primary CTA everywhere** (hero, per-listing cards, sticky bar, final CTA) — Call Now is always secondary, never the sole action.
+
+Before writing any UI code, output a design_plan block: (1) a 3-line mock Python output confirming the deterministic selections already fixed in this brief — hero = Cinematic Center, typography = Cabinet Grotesk/Satoshi (never Inter), component arsenal = Infinite Marquee + Testimonial Carousel + Horizontal Accordion, GSAP paradigms = Scroll Pinning Split + Image Scale & Fade Scroll; (2) an AIDA check confirming Nav/Hero/Interest-Bento/Desire-GSAP/Action-Footer are all present; (3) hero math verification stating the `max-w` class applied to guarantee the H1 flows in 2–3 lines with zero stamp icons or pill tags in the hero; (4) bento density verification for the Featured Listings grid proving `grid-flow-dense` with zero empty cells at the real listing count; (5) a label sweep confirming no "SECTION 01"/"QUESTION 05"-style meta-labels exist anywhere and that all button text has passing contrast. Only emit UI code after this verification.
+
+Build the full sitemap: Homepage (hero, quick-search bar, trust banner with the real 5.0★/156-review figure plus a clearly placeholder-flagged RERA slot, About-the-Founder block flagged as placeholder pending client photo/copy, Featured Listings bento grid, live Google Reviews carousel, footer), About Us (journey, why-choose-us, core team — placeholder, certifications — placeholder), Properties/Listings (filter sidebar + tagged property cards with per-card WhatsApp/Call buttons), Services (horizontal accordion: buying/investment, selling/resale, leasing/rental management, legal & documentation support), Contact Us (form, click-to-call/WhatsApp buttons, embedded map, address/hours), and the mandatory sticky mobile elements — a persistent header with logo + Call Agent button, and a bottom floating split bar (Call Now | Chat on WhatsApp) visible on every mobile page.
+
+Apply the sandstone/olive/gold palette and Cabinet Grotesk/Satoshi type pairing specified in the brand sections; treat placeholder imagery with grayscale/luminosity/contrast filtering so it never reads as generic stock. All GSAP motion (hover physics, scroll pinning, image scale-and-fade, marquee, accordions) must respect `prefers-reduced-motion`, stay inside the performance budget, and never strand keyboard/screen-reader focus. Wrap the app in `overflow-x-hidden w-full max-w-full` to prevent animation-induced horizontal scroll. Every component needs full state coverage — empty, loading, success, error, branded 404, and a genuine Service-Worker offline fallback banner.
+
+Never fabricate reviews, a RERA registration number, association-membership logos, awards, founder/team names, or years-in-business — anywhere the sitemap calls for these, render an explicit `// TODO: client to supply` placeholder instead of invented content; this applies with particular force to the RERA number, since publishing a fabricated one is a compliance risk, not just a content gap.
+
+Meet the performance budget: Lighthouse ≥90 mobile / ≥95 desktop, initial route JS ≤200KB gzipped, WebP/AVIF with responsive `srcset` and below-fold lazy loading, LCP ≤2.5s on simulated 4G, CLS ≤0.1, immutable long-cache static assets, no-cache HTML, CDN-fronted.
+
+Accessibility: WCAG 2.2 AA — full keyboard nav, visible focus states (including within GSAP-animated regions), labeled fields, descriptive Jaipur-context alt text, `aria-live="polite"` on enquiry-form feedback, verified by an axe-core check in CI failing on critical/serious violations.
+
+Local SEO: `RealEstateAgent`/`LocalBusiness` schema (no invented RERA field), Tilak Nagar/Jaipur-targeted title and meta description, `sitemap.xml`, `robots.txt`, OG/Twitter tags from `site.ts`, and a canonical URL on every page stripping query parameters regardless of overrides present.
+
+Security: HTTPS enforced with redirect; full header set (CSP restricted to self + declared CDNs, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, HSTS); CORS on the enquiry-form relay allow-listing production domain only, never a wildcard; Redis-backed sliding-window rate limiting (5 req/min/IP) — no in-memory counters; honeypot field on every public form; server-side validation/sanitization; no hardcoded secrets client-side.
+
+Monitoring: Sentry on both the frontend error boundary and the serverless function; every successful enquiry also logged to a fallback store (Sheet webhook) so no lead is silently lost.
+
+Testing & CI: one unit test for enquiry-form validation, one Playwright E2E test covering the full WhatsApp-enquiry conversion flow, an axe-core accessibility assertion in that same run. GitHub Actions running lint/typecheck/tests/`npm audit` (blocking high/critical) on every push, preview-then-promote deploys with the last 3 production deployments instantly revertible.
+
+Ship a README covering local setup, `site.ts` editing, the URL query-override system, environment variables, and the GSAP/design-system conventions used, so future edits stay consistent with this brief. Comment clearly everywhere the client must still supply real content — RERA number, founder/team photos and copy, certifications, genuine reviews feed access, real listing photos — before launch. Produce a polished, client-presentable demo suitable for direct comparison against the existing nationalpropertydealer.com.
+
+**TECHNICAL REQUIREMENT (include verbatim in every build):**
+
+```
+Build this as a React + Vite + TypeScript project with Tailwind CSS
+and GSAP (@gsap/react, ScrollTrigger). Centralize ALL business-specific
+info into src/config/site.ts, exported as named objects (site, contact,
+whatsapp, listings, services, localities). Every component imports
+from this file — no business info hardcoded elsewhere.
+
+At the top of site.ts, read optional overrides from URL query
+parameters, falling back to defaults:
+
+const params = new URLSearchParams(window.location.search);
+const override = (key: string, fallback: string) => params.get(key) || fallback;
+
+Wire up overrides for at minimum: name, shortName, tagline, phone,
+phoneE164, city, address, whatsappNumber.
+E.g. https://yoursite.com/?name=National+Property+Dealer&phone=%2B919251174774&city=Jaipur
+
+Regardless of query params present, render a canonical tag pointing
+to the base URL without query params:
+<link rel="canonical" href="https://yoursite.com/" />
+
+Breakpoints: mobile (base) 320-639px, sm 640-767px, md 768-1023px
+(tablet), lg 1024-1279px, xl 1280px+. Sticky header + bottom floating
+call/WhatsApp bar are mobile/sm only.
+
+Design system: typography = Cabinet Grotesk (headings) + Satoshi
+(body) — never Inter. Hero H1 must sit inside max-w-5xl/max-w-6xl,
+clamp(3rem, 5vw, 5.5rem), 2-3 lines max, no stamp icons or pill tags
+in the hero. Bento/grid layouts must use grid-flow-dense with zero
+empty cells at the real content count. No meta-labels ("SECTION 01",
+"QUESTION 05") anywhere in copy or markup. py-32 md:py-48 vertical
+rhythm between major sections. Wrap the app root in
+overflow-x-hidden w-full max-w-full.
+
+GSAP: real ScrollTrigger-driven motion — Image Scale & Fade Scroll
+on the Featured Listings grid (scale 0.8 to 1.0 entering view, fade
+to opacity 0.2 leaving), Scroll Pinning Split on the locality rail
+(pinned title, scrolling card gallery), hover physics
+(scale-105, duration-700, ease-out) on every card. All motion gated
+behind prefers-reduced-motion and must not break keyboard/screen-
+reader focus order.
+
+Before writing UI code, output a <design_plan> block per the
+verification checklist (RNG selections, AIDA check, hero math,
+bento density, label/contrast sweep) — code follows only after.
+
+Scope: implement Tier A (lead-capture) functionality only. No
+scheduling backend, no persisted booking state, no admin/login area.
+Listings/services/localities are static, editable config data, not a
+live database, unless Tier B is explicitly requested later.
+
+Never render an invented RERA number, review, credential, award, or
+team member — use // TODO: client to supply wherever the sitemap
+calls for one and real data hasn't been provided.
+
+Performance: Lighthouse >=90 mobile / >=95 desktop; initial route JS
+<=200KB gzipped; images WebP/AVIF with responsive srcset; LCP <=2.5s
+on simulated 4G; CLS <=0.1. Static assets cached with
+Cache-Control: public, max-age=31536000, immutable; HTML with
+no-cache. Deploy behind a CDN (Vercel Edge or Cloudflare).
+
+Security: enforce HTTPS with automatic redirect. Add CSP (script-src
+self + declared CDNs only), X-Content-Type-Options: nosniff,
+X-Frame-Options: DENY, Referrer-Policy: strict-origin-when-cross-origin,
+HSTS. CORS on the form-relay/API endpoint allow-lists only the
+production domain — never a wildcard. Rate-limit all public form and
+API endpoints using a shared store (Upstash Redis, sliding window,
+5 req/min/IP) — do NOT use in-memory counters. Add a honeypot field
+to all public forms. All input validated and sanitized server-side.
+Never hardcode API keys/tokens/credentials in client-side code.
+
+Monitoring: integrate Sentry on both the frontend (error boundary)
+and the backend/serverless function. Log every successful enquiry
+to a fallback store (Sheet webhook) so no lead is lost if the
+primary WhatsApp/email relay fails.
+
+AI integration: DEFER. Leave a commented placeholder only.
+
+Testing & CI: one unit test for enquiry-form validation logic, one
+Playwright E2E test covering the WhatsApp-enquiry conversion flow
+end-to-end, and an axe-core accessibility assertion within that same
+E2E run (fail on critical/serious violations). GitHub Actions
+workflow running lint, typecheck, tests, and npm audit (blocking on
+high/critical) on every push. Deploy via preview-then-promote with
+the last 3 production deployments kept instantly revertible.
+
+Accessibility: WCAG 2.2 AA — keyboard navigable, visible focus
+states even within animated regions, labeled form fields, alt text
+on all images, aria-live="polite" region announcing form submission
+success/error.
+
+Documentation: README.md covering local setup, editing site.ts, the
+URL-override system, required environment variables, and the
+GSAP/design-system conventions used in this build.
+```
