@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { Route, Switch, Router as WouterRouter } from 'wouter';
+import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 import { useEffect } from 'react';
 
 // Layout
@@ -20,9 +20,9 @@ import NotFound from '@/pages/not-found';
 const queryClient = new QueryClient();
 
 function ScrollToTop() {
-  const [location] = window.location.pathname ? [window.location.pathname] : ['/'];
+  const [location] = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [location]);
   return null;
 }
